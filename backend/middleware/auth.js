@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 
 const JWT_KEY = process.env.JWT_KEY;
 
-const checkToken = (req, res, next) => {
+const auth = (req, res, next) => {
     let token =
         req.body.token ||
         req.query.token ||
@@ -12,7 +12,7 @@ const checkToken = (req, res, next) => {
         req.headers['authorization'] ||
         req.headers['Authorization'];
     if (!token) {
-        return res.status(403).json({ message: 'Token not found' });
+        return res.status(404).json({ message: 'Token not found' });
     }
     try {
         const parts = token.split(' ');
@@ -30,4 +30,4 @@ const checkToken = (req, res, next) => {
     return next();
 };
 
-module.exports = checkToken;
+module.exports = auth;
